@@ -1,0 +1,97 @@
+"use client";
+
+import { PlusCircle } from "lucide-react";
+import React from "react";
+import { sectorsColumns } from "~/components/data-tables/sectors/sectors-column";
+import { SectorsTable } from "~/components/data-tables/sectors/sectors-table";
+import IsLoading from "~/components/is-loading";
+import TopBreadcrumb from "~/components/top-breadcrumb";
+import { Button } from "~/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "~/components/ui/dialog";
+import { Input } from "~/components/ui/input";
+import { useCreateSector } from "~/hooks/mutations";
+import { useGetSectors } from "~/hooks/queries";
+
+type SectorsPageProps = {};
+
+const SectorsPage: React.FC<SectorsPageProps> = ({}) => {
+  const { data: sectors } = useGetSectors();
+  const { mutate: create, isSuccess } = useCreateSector();
+
+  React.useEffect(() => {
+    if (isSuccess) setNewSectorName("");
+  }, [isSuccess]);
+
+  // const [open, setOpen] = React.useState(false);
+  const [newSectorName, setNewSectorName] = React.useState("");
+
+  return (
+    <div className="flex flex-col min-w-0">
+      <TopBreadcrumb page="Secteur / Catégorie" />
+      <div className="flex flex-col gap-4 p-8">
+        <div className="w-full h-full bg-white rounded-sm border border-zinc-300 flex flex-col gap-4 p-4">
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button className="text-white space-x-2 w-fit rounded-sm">
+                <PlusCircle className="w-4 h-4" />
+                <span>Ajouter secteur d&apos;activité</span>
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Création d&apos;un nouveau secteur</DialogTitle>
+              </DialogHeader>
+              <Input
+                placeholder="Nom du secteur"
+                value={newSectorName}
+                className="bg-white"
+                onChange={(e) => setNewSectorName(e.target.value)}
+              />
+              <DialogFooter>
+                <DialogClose
+                  asChild
+                  disabled={
+                    newSectorName === "" && (!sectors || sectors.length === 0)
+                  }
+                >
+                  <Button
+                    onClick={() => {
+                      create({
+                        name: newSectorName,
+                        creationDate: new Date().toISOString(),
+                        lastUpdateDate: new Date().toISOString(),
+                        // locality: sectors![0].locality.id,
+                      });
+                    }}
+                  >
+                    Confirmer
+                  </Button>
+                </DialogClose>
+                <DialogClose asChild>
+                  <Button variant="secondary">Annuler</Button>
+                </DialogClose>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+          {sectors ? (
+            <SectorsTable columns={sectorsColumns} data={sectors} />
+          ) : (
+            <div className="w-full h-[50dvh] flex items-center justify-center">
+              <IsLoading />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SectorsPage;

@@ -1,0 +1,46 @@
+{
+    "Index": {
+        "title": "Bem-vindo ao Egox"
+    },
+    "Auth": {
+        "login": "Entrar",
+        "loginDescription": "Insira seu número de telefone e senha para entrar",
+        "phone": "Número de telefone",
+        "phonePlaceholder": "Insira seu número de telefone",
+        "password": "Senha",
+        "passwordPlaceholder": "Insira sua senha",
+        "rememberMe": "Lembrar de mim",
+        "submit": "Entrar",
+        "footer": "Digitalização municipal por PulsarTech"
+    },
+    "Common": {
+        "loading": "Carregando...",
+        "error": "Ocorreu um erro"
+    },
+    "Sidebar": {
+        "dashboard": "Painel de Controle",
+        "map": "Mapa",
+        "agents": "Agentes",
+        "businesses": "Negócios",
+        "taxes": "Impostos Arrecadados",
+        "pendingPayments": "Pagamentos Pendentes",
+        "agentDistribution": "Distribuição de Agentes",
+        "sectors": "Setores / Categorias",
+        "news": "Notícias",
+        "qrcodes": "Códigos QR",
+        "about": "Sobre Nós",
+        "help": "Ajuda",
+        "contact": "Contate-nos"
+    },
+    "Dashboard": {
+        "welcome": "Bem-vindo!",
+        "egox": "Egox",
+        "title": "Painel de Controle",
+        "todaysCollections": "Coletas de Hoje",
+        "economicActors": "Atores Econômicos",
+        "dailyCoverageRate": "Taxa de Cobertura Diária",
+        "collectionDMinus1": "Coleta D-1",
+        "dailyStat": "Estatísticas Diárias",
+        "weeklyStat": "Estatísticas Semanais"
+    }
+}
